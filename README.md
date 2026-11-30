@@ -183,6 +183,7 @@ options:
 ## Security Issues
 
 - Patched in `6.0.3`: Timing side channel. Introduced in `1.0.0`. Unpatched versions using the `--basic-auth`, `--basic-auth-upload`, or `--token` options are vulnerable to revealing password information through response timing.
+- Patched in `6.0.6`: Auth bypass. Introduced in `1.0.0`, Unpatched versions using the `--basic-auth` or `--token` options are vulnerable to revealing existence and size of particular files through unathenticated HEAD requests. When running with the `--cgi` option anabled as well, also vulnerable to triggering CGI scripts without authentication.
 - Patched in `6.0.2`: DoS vulnerability. Introduced in `4.1.0`. Unpatched versions using the `--basic-auth` or `--basic-auth-upload` options generate stack traces in response to certain requests, which could be used to pollute logs or exhaust storage.
 
 ## Acknowledgements
@@ -200,5 +201,7 @@ Thanks to shuangye for finding an easy way to handle large file uploads, and imp
 Thanks to abbbe for adding HTTP basic auth (has now replaced the token option).
 
 Thanks to 0xLordMahesh for reporting the timing side channel and DoS vulnerabilities patched in 6.0.2 and 6.0.3.
+
+Thanks to clear-human for reporting the auth bypass patched in 6.0.6.
 
 Thanks to SimarMugattarov, theo543, poshul, and OnkarRuikar for minor updates.
