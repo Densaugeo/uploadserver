@@ -284,6 +284,11 @@ class SimpleHTTPRequestHandler(ListDirectoryInterception,
         else:
             super().do_GET()
     
+    def do_HEAD(self):
+        if not check_http_authentication(self): return
+        
+        super().do_HEAD()
+    
     def do_POST(self):
         if not check_http_authentication(self): return
         
@@ -311,6 +316,11 @@ class CGIHTTPRequestHandler(ListDirectoryInterception,
             send_upload_page(self)
         else:
             super().do_GET()
+    
+    def do_HEAD(self):
+        if not check_http_authentication(self): return
+        
+        super().do_HEAD()
     
     def do_POST(self):
         if not check_http_authentication(self): return

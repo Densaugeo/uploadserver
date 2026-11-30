@@ -135,6 +135,31 @@ def test_basic_auth_get_upload_only():
     
     assert get('/').status_code == 200
 
+def test_basic_auth_head():
+    spawn_server(basic_auth='foo:bar')
+    
+    assert head('/', auth=('foo', 'bar')).status_code == 200
+
+def test_basic_auth_head_no_credentials():
+    spawn_server(basic_auth='foo:bar')
+    
+    assert head('/').status_code == 401
+
+def test_basic_auth_head_bad_user():
+    spawn_server(basic_auth='foo:bar')
+    
+    assert head('/', auth=('foo2', 'bar')).status_code == 401
+
+def test_basic_auth_head_bad_pass():
+    spawn_server(basic_auth='foo:bar')
+    
+    assert head('/', auth=('foo', 'bar2')).status_code == 401
+
+def test_basic_auth_head_upload_only():
+    spawn_server(basic_auth_upload='foo:bar')
+    
+    assert head('/').status_code == 200
+
 @pytest.mark.parametrize('condition', ['basic_auth', 'basic_auth_upload'])
 def test_basic_auth_post(condition):
     spawn_server(**{ condition: 'foo:bar' })
@@ -598,6 +623,10 @@ def spawn_server(
 
 def get(path: str, port: int = 8000, *args, **kwargs) -> requests.Response:
     return requests.get(f'{PROTOCOL.lower()}://127.0.0.1:{port}{path}',
+        verify=False, *args, **kwargs)
+
+def head(path: str, port: int = 8000, *args, **kwargs) -> requests.Response:
+    return requests.head(f'{PROTOCOL.lower()}://127.0.0.1:{port}{path}',
         verify=False, *args, **kwargs)
 
 def post(path: str, port: int = 8000, *args, **kwargs) -> requests.Response:
