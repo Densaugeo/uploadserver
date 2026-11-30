@@ -183,7 +183,7 @@ options:
 ## Security Issues
 
 - Patched in `6.0.3`: Timing side channel. Introduced in `1.0.0`. Unpatched versions using the `--basic-auth`, `--basic-auth-upload`, or `--token` options are vulnerable to revealing password information through response timing.
-- Patched in `6.0.6`: Auth bypass. Introduced in `1.0.0`, Unpatched versions using the `--basic-auth` or `--token` options are vulnerable to revealing existence and size of particular files through unathenticated HEAD requests. When running with the `--cgi` option anabled as well, also vulnerable to triggering CGI scripts without authentication.
+- Patched in `6.0.6`: Auth bypass. Introduced in `4.1.0`, Unpatched versions using the `--basic-auth` option are vulnerable to revealing existence and size of particular files through unauthenticated HEAD requests. When running with the `--cgi` option enabled as well, also vulnerable to triggering CGI scripts without authentication.
 - Patched in `6.0.2`: DoS vulnerability. Introduced in `4.1.0`. Unpatched versions using the `--basic-auth` or `--basic-auth-upload` options generate stack traces in response to certain requests, which could be used to pollute logs or exhaust storage.
 
 ## Acknowledgements
